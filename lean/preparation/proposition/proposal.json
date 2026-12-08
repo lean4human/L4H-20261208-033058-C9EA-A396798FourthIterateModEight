@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A\\in\\mathbb{Z}[[X]]$ be the zero-constant-term series satisfying\n$$A=X+A^{\\circ 4}\\cdot A^{\\circ 5}.$$",
+      "id": "formal-series-equation",
+      "lean_fragment": "∀ (A : PowerSeries ℤ), constantCoeff A = 0 →\n    A = X + a396798Iterate A 4 * a396798Iterate A 5 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $A^{\\circ 0}=X$ and $A^{\\circ(k+1)}=A^{\\circ k}\\circ A$ for every $k\\ge 0$.",
+      "id": "composition",
+      "lean_fragment": "| 0 => X\n  | k + 1 => (a396798Iterate A k).subst A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n>2$, the coefficient of $X^n$ in the fourth compositional iterate $A^{\\circ 4}$ is divisible by $8$.",
+      "id": "fourth-iterate-congruence",
+      "lean_fragment": "∀ n : ℕ, 2 < n → (8 : ℤ) ∣ coeff n (a396798Iterate A 4)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b1a02783934823439973839bc1a5bddd568a5382",
+  "reading": {
+    "en": {
+      "contribution": "This target captures the full tail of the fourth iterate, where all coefficients from degree 3 on are divisible by 8.",
+      "credit": "Paul D. Hanna posed the conjecture in June 2026. Dev D. Goyal's October 2026 preprint gives the known written solution in Corollary 3.2, page 7, proved in section 4.4, page 10. Its credit statement names ChatGPT (OpenAI) for the proof and Lean formalization and Claude Opus 5.5 for independent checking and exposition. TrureTuring supplies the pinned Lean theorem used by the separate proof submission.",
+      "motivation": "Hanna asked which coefficients survive reduction modulo 8 in the fourth compositional iterate of the self-referential series.",
+      "statement": "Prove that for every integer $n>2$, the coefficient of $X^n$ in the fourth compositional iterate $A^{\\circ 4}$ is divisible by $8$.",
+      "title": "OEIS A396798 Fourth Compositional Iterate Modulo 8"
+    },
+    "zh": {
+      "contribution": "此题固定第四次复合迭代从三次项起所有系数均可被 8 整除的原猜想。",
+      "credit": "Paul D. Hanna 于 2026 年 6 月提出猜想。Dev D. Goyal 的 2026 年 10 月预印本在第 7 页推论 3.2 给出解答，证明见第 10 页第 4.4 节。预印本将证明与 Lean 形式化归功于 ChatGPT（OpenAI），将独立检查与行文修订归功于 Claude Opus 5.5。附送的 Lean 证明调用 TrureTuring 的固定版本定理。",
+      "motivation": "Hanna 在 OEIS A396798 中询问自指形式幂级数的第四次复合迭代有哪些系数模 8 非零。",
+      "statement": "证明对每个整数 $n>2$，第四次复合迭代 $A^{\\circ 4}$ 中 $X^n$ 的系数均可被 $8$ 整除。",
+      "title": "OEIS A396798 第四次复合迭代的模 8 消失猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-033058-C9EA-A396798FourthIterateModEight",
+  "review_scope": {
+    "boundary_cases": "The coefficients of degrees zero, one and two are respectively 0, 1 and 4 modulo 8. The claimed vanishing starts at degree 3, and 2 < n includes degree 3.",
+    "correspondence": {
+      "conclusion": "Integer divisibility by 8 of the degree n coefficient is equivalent to zero residue modulo 8.",
+      "correspondence": "The frozen manuscript and Lean use the same fixed point, coefficient ring, composition, modulus and index range. Uniqueness identifies any quantified solution with Hanna's series.",
+      "definitions": "The %F introduction specifies compositional iterates. The formal recursion starts at X and substitutes A into the previous iterate at each successor.",
+      "hypotheses": "The %F introduction starts the integer generating series at degree 1. Formula (1.a) is exactly X plus the ordinary product of the fourth and fifth iterates.",
+      "reviewer": "site-review-yMN9Z07lLn02ithGd--kn7BfkN5D8a4AkMsdkNWZMMA",
+      "scope": "The target covers the fourth-iterate conjecture in full. Other iterates in entry A396798 are separate conjectures.",
+      "source_statement": "Hanna's fourth %C conjecture in OEIS A396798 asserts zero residue modulo 8 for the coefficients of the fourth iterate at every n > 2."
+    },
+    "dependencies": "The target imports Mathlib.RingTheory.PowerSeries.Substitution for integer power series and formal substitution. The proposition is stated independently of the prior proofs.",
+    "domains": "A is a single-variable formal power series with integer coefficients. Natural indices in Lean cover all integer indices n > 2 in the frozen manuscript.",
+    "nonvacuity": "Goyal's Lemma 4.1 applied over the integers with r = 4 constructs the unique normalized solution. For the frozen hypotheses, both iterates have zero constant term, so the fixed-point equation forces the coefficient of X to be one.",
+    "preparer": "site-publication-b1a02783934823439973839bc1a5bddd568a5382",
+    "reviewer": "site-review-yMN9Z07lLn02ithGd--kn7BfkN5D8a4AkMsdkNWZMMA",
+    "source_sha256": "35e504b5585b787fd479c620a862d95fce3ad67f2a6afd8a6f873b4eea6409cb",
+    "target_digest": "2582ceec9c32b0677635c8045503a30b69203968cfa43f52228402ef2cd97c63"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A396798, fourth %C conjecture on A^4(x). The %F introduction and formula (1.a) define the series and its iterates.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A396798 in 2026. Dev D. Goyal’s October 2026 preprint proves it in Corollary 3.2, with the proof in §4.4. The preprint credits ChatGPT (OpenAI) with its proof and Lean formalization and Claude Opus 5.5 with checking and revising the exposition. The pinned TrureTuring theorem separately gives a Lean proof via reduction modulo 4 and substitution cancellation modulo 8.",
+    "revision": "b1a02783934823439973839bc1a5bddd568a5382",
+    "sha256": "35e504b5585b787fd479c620a862d95fce3ad67f2a6afd8a6f873b4eea6409cb"
+  },
+  "source_digest": "35e504b5585b787fd479c620a862d95fce3ad67f2a6afd8a6f873b4eea6409cb",
+  "sources": {
+    "README.md": {
+      "sha256": "35e504b5585b787fd479c620a862d95fce3ad67f2a6afd8a6f873b4eea6409cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- Compositional iteration on a series with vanishing degree-zero coefficient, starting from X. -/\nnoncomputable def a396798Iterate (A : PowerSeries ℤ) : ℕ → PowerSeries ℤ\n  | 0 => X\n  | k + 1 => (a396798Iterate A k).subst A\n\n/-- The fourth conjecture of OEIS A396798. The product in the source equation is\nordinary formal power-series multiplication. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ), constantCoeff A = 0 →\n    A = X + a396798Iterate A 4 * a396798Iterate A 5 →\n    ∀ n : ℕ, 2 < n → (8 : ℤ) ∣ coeff n (a396798Iterate A 4)\n",
+    "state": "preparing",
+    "target_digest": "2582ceec9c32b0677635c8045503a30b69203968cfa43f52228402ef2cd97c63"
+  },
+  "target_id": "proposition"
+}
