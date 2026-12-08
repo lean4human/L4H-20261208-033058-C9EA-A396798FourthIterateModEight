@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both iterate factors vanish at degree zero, and their product has zero linear coefficient. The equation thus forces a linear coefficient of one.",
+      "clause": "formal-series-equation",
+      "conclusion": "The two hypotheses select Hanna's series for the congruence statement.",
+      "definitions": "PowerSeries ℤ represents ℤ[[X]], and X is the degree-one monomial with coefficient one.",
+      "dependencies": "The target imports Mathlib.RingTheory.PowerSeries.Substitution for integer power series and formal substitution. The proposition is stated independently of the prior proofs.",
+      "hypotheses": "The zero constant term and ordinary product equation agree with the %F introduction and (1.a).",
+      "nonvacuity": "Goyal's Lemma 4.1 applied over the integers with r = 4 constructs the unique normalized solution. For the frozen hypotheses, both iterates have zero constant term, so the fixed-point equation forces the coefficient of X to be one.",
+      "quantifiers": "The universal Lean quantifier ranges over integer power series satisfying both hypotheses.",
+      "scope_and_credit": "Hanna specifies this exact equation in (1.a). Existence and uniqueness follow from Goyal's Lemma 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero iterate is X, the first iterate is A, and all have zero constant term.",
+      "clause": "composition",
+      "conclusion": "The iterates with indices 4 and 5 are the series used by the source equation. The index 4 is the one used for coefficient extraction.",
+      "definitions": "The zero iterate is the identity X. The successor substitutes A for X in the previous iterate, which gives composition with A on the right.",
+      "dependencies": "The target imports Mathlib.RingTheory.PowerSeries.Substitution for integer power series and formal substitution. The proposition is stated independently of the prior proofs.",
+      "hypotheses": "The zero constant term of A makes each formal substitution well-defined.",
+      "nonvacuity": "Goyal's Lemma 4.1 applied over the integers with r = 4 constructs the unique normalized solution. For the frozen hypotheses, both iterates have zero constant term, so the fixed-point equation forces the coefficient of X to be one.",
+      "quantifiers": "The recursion defines one iterate for every natural k, including zero.",
+      "scope_and_credit": "The %F introduction explicitly defines the superscript as the iteration count. The dot in the equation is ordinary multiplication.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficients of degrees zero, one and two are respectively 0, 1 and 4 modulo 8. The claimed vanishing starts at degree 3, and 2 < n includes degree 3.",
+      "clause": "fourth-iterate-congruence",
+      "conclusion": "Divisibility by 8 in ℤ expresses precisely the source's zero residue modulo 8.",
+      "definitions": "The Mathlib coefficient map extracts the integer coefficient at degree n from a396798Iterate A 4.",
+      "dependencies": "The target imports Mathlib.RingTheory.PowerSeries.Substitution for integer power series and formal substitution. The proposition is stated independently of the prior proofs.",
+      "hypotheses": "The fixed-point and zero constant term hypotheses characterize the source series. The degree condition 2 < n is equivalent to n ≥ 3.",
+      "nonvacuity": "Goyal's Lemma 4.1 applied over the integers with r = 4 constructs the unique normalized solution. For the frozen hypotheses, both iterates have zero constant term, so the fixed-point equation forces the coefficient of X to be one.",
+      "quantifiers": "A is a single-variable formal power series with integer coefficients. Natural indices in Lean cover all integer indices n > 2 in the frozen manuscript.",
+      "scope_and_credit": "Paul D. Hanna posed the conjecture in June 2026. Dev D. Goyal's October 2026 preprint gives the known written solution in Corollary 3.2, page 7, proved in section 4.4, page 10. Its credit statement names ChatGPT (OpenAI) for the proof and Lean formalization and Claude Opus 5.5 for independent checking and exposition. TrureTuring supplies the pinned Lean theorem used by the separate proof submission.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d7458921b3fcb50df31c5f82b9103d57c4595447904a3cc2092ed68fc54e373c",
+  "repository": "lean4human/L4H-20261208-033058-C9EA-A396798FourthIterateModEight",
+  "reviewer_operation": "site-review-yMN9Z07lLn02ithGd--kn7BfkN5D8a4AkMsdkNWZMMA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fourth conjecture of OEIS A396798 is one coefficient congruence. The manuscript's assumptions include the complete defining equation (1.a), coefficient domain, zero constant term, identity and successor for composition. The three anchored clauses together cover these assumptions and the entire conclusion at every degree n > 2. Goyal's Lemma 4.1 identifies the quantified solutions with the uniquely defined series, and Corollary 3.2 specialized to k = 4 yields the exact congruence and the nonzero lower boundary at degree 2.",
+  "source_digest": "35e504b5585b787fd479c620a862d95fce3ad67f2a6afd8a6f873b4eea6409cb",
+  "target_id": "proposition"
+}
