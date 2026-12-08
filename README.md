@@ -1,3 +1,21 @@
+# OEIS A396798 Fourth Compositional Iterate Modulo 8
+
+## Original statement
+
+Prove that for every integer $n>2$, the coefficient of $X^n$ in the fourth compositional iterate $A^{\circ 4}$ is divisible by $8$.
+
+## Source or original work
+
+Paul D. Hanna, OEIS A396798 (2026). OEIS A396798, fourth %C conjecture on A^4(x). The %F introduction and formula (1.a) define the series and its iterates. Dev D. Goyal’s subsequent written proof appears in Corollary 3.2 of his October 2026 preprint.
+
+## Definitions and assumptions
+
+Let $A\in\mathbb{Z}[[X]]$ be the zero-constant-term series satisfying
+$$A=X+A^{\circ 4}\cdot A^{\circ 5}.$$
+Define $A^{\circ 0}=X$ and $A^{\circ(k+1)}=A^{\circ k}\circ A$ for every $k\ge 0$. The dot denotes ordinary multiplication of formal power series.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
