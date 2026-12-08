@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-033058-C9EA-A396798FourthIterateModEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n>2$, the coefficient of $X^n$ in the fourth compositional iterate $A^{\\circ 4}$ is divisible by $8$.",
+          "title": "OEIS A396798 Fourth Compositional Iterate Modulo 8",
+          "value": "This congruence determines where the fourth iterate of the self-referential series stops having nonzero coefficients modulo 8."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n>2$，第四次复合迭代 $A^{\\circ 4}$ 中 $X^n$ 的系数均可被 $8$ 整除。",
+          "title": "OEIS A396798 第四次复合迭代的模 8 消失猜想",
+          "value": "这一同余式确定了自指级数第四次复合迭代的系数从哪一项起全部模 8 为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A396798, fourth %C conjecture on A^4(x). The %F introduction and formula (1.a) define the series and its iterates.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A396798 in 2026. Dev D. Goyal’s October 2026 preprint proves it in Corollary 3.2, with the proof in §4.4. The preprint credits ChatGPT (OpenAI) with its proof and Lean formalization and Claude Opus 5.5 with checking and revising the exposition. The pinned TrureTuring theorem separately gives a Lean proof via reduction modulo 4 and substitution cancellation modulo 8.",
+        "revision": "b1a02783934823439973839bc1a5bddd568a5382",
+        "sha256": "35e504b5585b787fd479c620a862d95fce3ad67f2a6afd8a6f873b4eea6409cb"
+      },
+      "state": "preparing",
+      "target_digest": "2582ceec9c32b0677635c8045503a30b69203968cfa43f52228402ef2cd97c63"
+    }
+  }
 }
